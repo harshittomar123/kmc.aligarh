@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kumar Manufacturing Company</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        :root{
+            --navy: #1a365d;
+            --navy-dark: #0f2744;
+            --yellow: #fbbf24;
+            --yellow-dark: #f59e0b;
+            --white: #ffffff;
+            --grey-light: #e5e7eb;
+            --text-dark: #1f2937;
+        }
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            font-family: 'Poppins', sans-serif;
+            background: var(--grey-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* ================= HEADER ================= */
+        header{
+            background: linear-gradient(135deg, var(--navy), var(--navy-dark));
+            color: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .header-content{
+            max-width: 1200px;
+            margin: auto;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* ================= LOGO STYLING ================= */
+        .logo img{
+            height: 60px;
+        }
+
+        nav{
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a, .dropbtn{
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 6px;
+            transition: 0.3s;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        nav a:hover, .dropbtn:hover{
+            background: rgba(251, 191, 36, 0.2);
+            color: var(--yellow);
+        }
+
+        .dropdown{
+            position: relative;
+        }
+
+        .dropdown-content{
+            display: none;
+            position: absolute;
+            background: white;
+            min-width: 200px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border-radius: 6px;
+            overflow: hidden;
+            top: 40px;
+        }
+
+        .dropdown-content a{
+            display: block;
+            padding: 12px 16px;
+            color: var(--navy);
+            font-weight: 500;
+        }
+
+        .dropdown-content a:hover{
+            background: var(--grey-light);
+            color: var(--yellow-dark);
+        }
+
+        .dropdown:hover .dropdown-content{
+            display: block;
+        }
+
+        /* ================= HERO ================= */
+        .hero{
+            margin-top: 90px;
+            background: linear-gradient(135deg, var(--navy), var(--navy-dark));
+            color: white;
+            padding: 140px 20px 90px;
+            text-align: center;
+        }
+
+        .hero h1{
+            font-size: 48px;
+            margin-bottom: 20px;
+            animation: slideIn 0.8s ease;
+        }
+
+        .hero p{
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-button, .submit-btn, button{
+            background: var(--yellow);
+            color: var(--navy);
+            font-weight: 600;
+            padding: 14px 35px;
+            border-radius: 6px;
+            border: none;
+            transition: 0.3s;
+            cursor: pointer;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .cta-button:hover, .submit-btn:hover, button:hover{
+            background: var(--yellow-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.4);
+        }
+
+        section{
+            padding: 80px 20px;
+        }
+
+        .container{
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section-title{
+            text-align: center;
+            font-size: 36px;
+            color: var(--navy);
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+
+        .product-card, .value-card, .director-card, .contact-item, .info-card{
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            border-top: 5px solid var(--yellow);
+            transition: 0.3s;
+        }
+
+        .product-card:hover, .value-card:hover, .director-card:hover{
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.3);
+        }
+
+        .products-grid{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .product-icon{
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .product-card h3{
+            color: var(--navy);
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .product-card p{
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .about, .values-section{
+            background: var(--grey-light);
+        }
+
+        .about-content{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h2{
+            color: var(--navy);
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .about-text p{
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .about-image{
+            background: white;
+            border-radius: 12px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .about-image img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .features-list{
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .features-list li{
+            padding: 10px 0;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .features-list li::before{
+            content: "✓ ";
+            color: var(--yellow);
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 18px;
+        }
+
+        .directors-grid{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .director-photo{
+            font-size: 80px;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--navy), var(--navy-dark));
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .director-card h3{
+            color: var(--navy);
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .director-card .position{
+            color: var(--yellow-dark);
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .director-card .bio{
+            color: #666;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .contact-info{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .contact-item{
+            text-align: center;
+        }
+
+        .contact-item h3{
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .contact-item p{
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .contact-form{
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group{
+            margin-bottom: 20px;
+        }
+
+        .form-group label{
+            display: block;
+            margin-bottom: 8px;
+            color: var(--navy);
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group textarea{
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--grey-light);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus{
+            outline: none;
+            border-color: var(--yellow);
+        }
+
+        .form-group textarea{
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn{
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .socialmedia a{
+            display: inline-flex;
+            width: 45px;
+            height: 45px;
+            margin: 10px;
+            border-radius: 50%;
+            border: 2px solid var(--yellow);
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .socialmedia a:hover{
+            background: var(--yellow);
+            color: var(--navy);
+            transform: scale(1.1);
+        }
+
+        footer{
+            background: linear-gradient(135deg, var(--navy), var(--navy-dark));
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .values-grid{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .value-icon{
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .value-card h3{
+            color: var(--navy);
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .value-card p{
+            color: #666;
+            line-height: 1.8;
+        }
+
+        @media(max-width:768px){
+            nav{
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .hero h1{
+                font-size: 32px;
+            }
+
+            .section-title{
+                font-size: 28px;
+            }
+
+            .about-content{
+                grid-template-columns: 1fr;
+            }
+
+            .hero{
+                padding: 120px 20px 80px;
+            }
+
+            .about-image{
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <img src="logo.png" alt="Kumar Manufacturing Company">
+            </div>
+            <nav>
+                <a href="INDEX.HTML">Home</a>
+                <a href="about.html">About Us</a>
+                <div class="dropdown">
+                    <button class="dropbtn">Products ▾</button>
+                    <div class="dropdown-content">
+                        <a href="Balling Press Machines.html">Balling Press Machines</a>
+                        <a href="Clay MIXTURE MACHINES.html">Clay Mixture Machines</a>
+                        <a href="Clay Bricks Machine.html">Clay bricks Machines</a>
+                        <a href="Trencher Machines.html">Trencher Machines</a>
+                    </div>
+                </div>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HOME PAGE -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Premium Manufacturing Solutions</h1>
+            <p>Industrial excellence since 2006 - Professional, Strong, Reliable</p>
+            <a href="#contact" class="cta-button">Get Quote</a>
+        </div>
+        <div class="socialmedia">
+            <a href="https://www.facebook.com/share/17YwoMytTR/" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+            <a href="https://www.instagram.com/kmc_aligarh?igsh=MTB6cTAyMGJ6djg2cw==" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/in/kumar-manufacturing-554646290" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://youtube.com/@kumarmanufacturing8847?si=5QwFjQOOCH3lnWer" target="_blank"><i class="fa-solid fa-circle-play"></i></a>
+            <a href="https://www.kumarmanufacturer.in" target="_blank"><i class="fa-solid fa-cart-shopping"></i></a>
+            <a href="https://wa.me/message/SUOXRWLCEYDLP1?src=qr" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+    </section>
+
+    <section id="products">
+    
+        <div class="container">
+            <h2 class="section-title">Our Products</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-icon">📦</div>
+                    <h3>Balling Press Machines</h3>
+                    <p>High-quality hydraulic balling press machines for industrial recycling applications.</p>
+                    <a href="Balling Press Machines.html" class="cta-button">More Details</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">♻️</div>
+                    <h3>Clay Mixture Machines</h3>
+                    <p>Efficient plastic bottle compression systems for waste management facilities.</p>
+                    <a href="Clay MIXTURE MACHINES.html" class="cta-button">More Details</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">🔧</div>
+                    <h3>Clay Bricks Machines</h3>
+                    <p>From Clay to Construction - Excellence in Every Brick.</p>
+                    <a href="Clay Bricks Machine.html" class="cta-button">More Details</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">⚙️</div>
+                    <h3>Trencher Machines</h3>
+                    <p>High-performance trenching solutions for all your excavation needs.</p>
+                    <a href="Trencher Machines.html" class="cta-button">More Details</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">About Kumar Manufacturing</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Industry Leaders in Quality</h2>
+                    <p>With over 18 years of experience, Kumar Manufacturing Company has established itself as a trusted manufacturer of premium industrial machinery across India.</p>
+                    <p>We are committed to delivering exceptional quality, reliability, and customer satisfaction with eco-friendly manufacturing practices.</p>
+                    <ul class="features-list">
+                        <li>ISO Certified Manufacturing</li>
+                        <li>Premium Quality Materials</li>
+                        <li>Competitive Pricing</li>
+                        <li>Timely Delivery</li>
+                        <li>Expert Technical Support</li>
+                        <li>Eco-Friendly Solutions</li>
+                        <li>Customized Manufacturing</li>
+                        <li>18+ Years of Experience</li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    <img src="aboutimage.jpeg" alt="Kumar Manufacturing Company">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIRECTORS -->
+    <section id="directors">
+        <div class="container">
+            <h2 class="section-title">Our Leadership Team</h2>
+            <div class="directors-grid">
+                <div class="director-card">
+                    <div class="director-photo">👨‍💼</div>
+                    <h3>Shiv Kumar Chaudhary</h3>
+                    <p class="position">Managing Director</p>
+                    <p class="bio">With 20+ years of expertise in manufacturing, Shiv kumar leads the vision and strategic direction of the company.</p>
+                </div>
+                <div class="director-card">
+                    <div class="director-photo">👨‍💼</div>
+                    <h3>Manoj Kumar Chaudhary</h3>
+                    <p class="position">Operations Director</p>
+                    <p class="bio">Manoj oversees all manufacturing operations and ensures adherence to quality standards and timely delivery.</p>
+                </div>
+               
+            </div>
+        </div>
+    </section>
+
+    <!-- VALUES SECTION -->
+    <section class="values-section">
+        <div class="container">
+            <h2 class="section-title">Our Core Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">🌱</div>
+                    <h3>Sustainability</h3>
+                    <p>We prioritize eco-friendly practices in all our manufacturing processes, contributing to a greener future.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">⚡</div>
+                    <h3>Innovation</h3>
+                    <p>Continuously improving our products and processes to deliver cutting-edge solutions to our clients.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🎯</div>
+                    <h3>Quality</h3>
+                    <p>Every product undergoes rigorous testing to ensure it meets the highest industry standards.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h3>Integrity</h3>
+                    <p>Building lasting relationships through transparent business practices and ethical conduct.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">👥</div>
+                    <h3>Customer Focus</h3>
+                    <p>Your success is our priority. We work closely with you to understand and meet your unique needs.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🔧</div>
+                    <h3>Excellence</h3>
+                    <p>Striving for perfection in every aspect of our business, from design to delivery.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section style="background: white;">
+        <div class="container">
+            <h2 class="section-title">Why Choose Us?</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>Quality Assured</h3>
+                    <p>Every product undergoes rigorous quality testing and inspection to ensure excellence.</p>
+                </div>
+                <div class="contact-item">
+                    <h3>Competitive Prices</h3>
+                    <p>Best prices in the market without compromising on quality or service standards.</p>
+                </div>
+                <div class="contact-item">
+                    <h3>Quick Delivery</h3>
+                    <p>Fast and reliable delivery across India with complete tracking and support.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" style="background: var(--grey-light);">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            
+            
+
+            <div class="contact-form">
+                <form action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="adbbcd7d-c28f-497a-9c91-b66776695e13">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="contact-info" style="margin-bottom: 30px;">
+                <div class="contact-item">
+                    <h3 style="color: var(--yellow);">📞 Call Us</h3>
+                    <p style="color: var(--navy) ;">+91 8979683791<br>+91 9149072162</p>
+                </div>
+                <div class="contact-item">
+                    <h3 style="color: var(--yellow);">📧 Email</h3>
+                    <p style="color: var(--navy) ;">kumarmfgco81@gmail.com</p>
+                </div>
+                <div class="contact-item">
+                    <h3 style="color: var(--yellow);">📍 Location</h3>
+                    <p style="color: var(--navy) ;">Aligarh - Palwal Rd, Takipur, Uttar Pradesh 202141</p>
+                </div>
+            </div>
+            <p>&copy; 2024 Kumar Manufacturing Company. All rights reserved.</p>
+            <p style="margin-top: 10px; font-size: 14px; opacity: 0.9;">Leading manufacturer of eco-friendly industrial solutions</p>
+        </div>
+    </footer>
+
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            alert(`Thank you, ${name}! We will contact you soon.`);
+            event.target.reset();
+        }
+    
+    </script>
+</body>
+</html>

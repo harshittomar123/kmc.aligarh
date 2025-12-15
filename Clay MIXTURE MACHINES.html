@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Kumar Manufacturing Company</title>
+    
+    <style>
+        :root{
+            --navy: #1a365d;
+            --navy-dark: #0f2744;
+            --yellow: #fbbf24;
+            --yellow-dark: #f59e0b;
+            --white: #ffffff;
+            --grey-light: #e5e7eb;
+            --text-dark: #1f2937;
+        }
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            font-family: 'Poppins', sans-serif;
+            background: var(--grey-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* ================= HEADER ================= */
+        header{
+            background: linear-gradient(135deg, var(--navy), var(--navy-dark));
+            color: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .header-content{
+            max-width: 1200px;
+            margin: auto;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo img{
+            height: 55px;
+        }
+
+        nav{
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a, .dropbtn{
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 6px;
+            transition: 0.3s;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        nav a:hover, .dropbtn:hover{
+            background: rgba(251, 191, 36, 0.2);
+            color: var(--yellow);
+        }
+
+        .dropdown{
+            position: relative;
+        }
+
+        .dropdown-content{
+            display: none;
+            position: absolute;
+            background: white;
+            min-width: 200px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border-radius: 6px;
+            overflow: hidden;
+            top: 40px;
+        }
+
+        .dropdown-content a{
+            display: block;
+            padding: 12px 16px;
+            color: var(--navy);
+            font-weight: 500;
+        }
+
+        .dropdown-content a:hover{
+            background: var(--grey-light);
+            color: var(--yellow-dark);
+        }
+
+        .dropdown:hover .dropdown-content{
+            display: block;
+        }
+        .page-header {
+            background: linear-gradient(135deg, var(--navy), var(--navy-dark));
+            color: white;
+            padding: 120px 20px 60px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .page-header h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .page-header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .slider {
+            margin-bottom: 50px;
+            position: relative;
+            height: 600px;
+        }
+
+        .list {
+            position: relative;
+            height: 100%;
+        }
+
+        .list .item {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: 0.5s;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 40px;
+            align-items: center;
+        }
+
+        .list .item.active {
+            opacity: 1;
+            z-index: 10;
+        }
+
+        .list .item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .content p:first-child {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--navy);
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .content h2 {
+            font-size: 32px;
+            color: var(--navy);
+            margin-bottom: 20px;
+        }
+
+        .content p:last-child {
+            line-height: 1.8;
+            color: var(--navy);
+        }
+
+        .arrows {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 100;
+        }
+
+        .arrows button {
+            background: rgba(0,0,0,0.1);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .arrows button:hover {
+            background: var(--navy-dark);
+            transform: scale(1.1);
+        }
+
+        .thumbnail {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            overflow: auto;
+            padding: 20px 0;
+        }
+
+        .thumbnail .item {
+            width: 150px;
+            height: 100px;
+            flex-shrink: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            filter: brightness(0.7);
+            transition: 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .thumbnail .item:hover {
+            filter: brightness(0.9);
+        }
+
+        .thumbnail .item.active {
+            filter: brightness(1);
+            border-color: var(--navy);
+        }
+
+        .thumbnail .item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid var(--navy-dark);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(107, 142, 35, 0.2);
+        }
+
+        .product-card h3 {
+            color: var(--navy);
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .product-card .specs {
+            color: white;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .product-card .price {
+            color: var(--navy);
+            font-weight: 700;
+            font-size: 18px;
+            margin-top: 15px;
+        }
+
+        footer {
+            background: var(--navy-dark);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 32px;
+            }
+
+            .slider {
+                height: auto;
+                min-height: 500px;
+            }
+
+            .list .item {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .content h2 {
+                font-size: 24px;
+            }
+
+            .arrows {
+                padding: 0 10px;
+            }
+
+            .arrows button {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <img src="logo.png" alt="Kumar Manufacturing Company">
+            </div>
+            <nav>
+                <a href="INDEX.HTML">Home</a>
+                <a href="about.html">About Us</a>
+                <div class="dropdown">
+                    <button class="dropbtn">Products ▾</button>
+                    <div class="dropdown-content">
+                        <a href="Balling Press Machines.html">Balling Press Machines</a>
+                        <a href="Clay MIXTURE MACHINES.html">Clay Mixture Machines</a>
+                        <a href="Clay Bricks Machine.html">Clay bricks Machines</a>
+                        <a href="Trencher Machines.html">Trencher Machines</a>
+                    </div>
+                </div>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Clay Mixture Machines</h1>
+        <p>High-Speed Mixing, Zero Compromise on Quality</p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Slider -->
+        <div class="slider">
+            <div class="list">
+                <div class="item active">
+                    <img src="imagecm1.png" alt="Small Model Balling Press">
+                    <div class="content">
+                        <p>Clay Mixture Machine</p>
+                        <h2>Single Shaft</h2>
+                        <p class="specs">
+                            Power: 3 HP Motor<br>
+                            Hydraulic Power Pack<br>
+                            Oil Tank Capacity: 75 Litres<br>
+                            Machine Weight: 800 Kg (Approx.)<br>
+                            Bale Weight: 60 Kg<br>
+                            Chamber Size: 48 × 12 × 18 inch<br>
+                            Operating System: Lever Operating<br>
+                        </p>
+                        <p class="price">Price: ₹2,55,000 + 18% GST = ₹2,85,600</p>
+                    </div>
+                </div>
+                <div class="item">
+                    <img src="imagecm2.png" alt="Large Model">
+                    <div class="content">
+                        <p>Clay Mixture Machine</p>
+                        <h2>Double Shaft</h2>
+                        <p class="specs">
+                            Chamber Size: 60 × 24 × 18 inch<br>
+                            Power: 10 HP Motor<br>
+                            Bale Weight: 150 Kg<br>
+                            Oil Tank Capacity: 150 Litres<br>
+                        </p>
+                        <p class="price">Price: ₹2,85,000 + 18% GST = ₹3,19,200 </p>
+                    </div>
+                </div>
+                
+            </div>
+
+            <!-- Navigation Arrows -->
+            <div class="arrows">
+                <button id="prev">‹</button>
+                <button id="next">›</button>
+            </div>
+
+            <!-- Thumbnail -->
+            <div class="thumbnail">
+                <div class="item active">
+                    <img src="imagecm1.png" alt="Product 1">
+                </div>
+                <div class="item">
+                    <img src="imagecm2.png" alt="Product 2">
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Kumar Manufacturing Company. All rights reserved.</p>
+            <p style="margin-top: 10px; font-size: 14px; opacity: 0.9;">Leading manufacturer of eco-friendly industrial solutions</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trencher Machines - Kumar Manufacturing Company</title>
+    
+    <style>
+        :root{
+            --navy: #1a365d;
+            --navy-dark: #0f2744;
+            --yellow: #fbbf24;
+            --yellow-dark: #f59e0b;
+            --white: #ffffff;
+            --grey-light: #e5e7eb;
+            --text-dark: #1f2937;
+        }
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            font-family: 'Poppins', sans-serif;
+            background: var(--grey-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        header{
+            background: linear-gradient(135deg, var(--navy), var(--navy-dark));
+            color: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .header-content{
+            max-width: 1200px;
+            margin: auto;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo img{
+            height: 55px;
+        }
+
+        nav{
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a, .dropbtn{
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 6px;
+            transition: 0.3s;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        nav a:hover, .dropbtn:hover{
+            background: rgba(251, 191, 36, 0.2);
+            color: var(--yellow);
+        }
+
+        .dropdown{
+            position: relative;
+        }
+
+        .dropdown-content{
+            display: none;
+            position: absolute;
+            background: white;
+            min-width: 200px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border-radius: 6px;
+            overflow: hidden;
+            top: 40px;
+        }
+
+        .dropdown-content a{
+            display: block;
+            padding: 12px 16px;
+            color: var(--navy);
+            font-weight: 500;
+        }
+
+        .dropdown-content a:hover{
+            background: var(--grey-light);
+            color: var(--yellow-dark);
+        }
+
+        .dropdown:hover .dropdown-content{
+            display: block;
+        }
+        .page-header {
+            background: linear-gradient(135deg, var(--navy), var(--navy-dark));
+            color: white;
+            padding: 120px 20px 60px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .page-header h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .page-header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .slider {
+            margin-bottom: 50px;
+            position: relative;
+            height: 600px;
+        }
+
+        .list {
+            position: relative;
+            height: 100%;
+        }
+
+        .list .item {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: 0.5s;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 40px;
+            align-items: center;
+        }
+
+        .list .item.active {
+            opacity: 1;
+            z-index: 10;
+        }
+
+       .list .item img {
+            width: 100%;
+            height: auto;
+            max-height: 450px;
+            object-fit: contain;
+            border-radius: 8px;
+            margin: auto;
+            display: block;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .content p:first-child {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--navy);
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .content h2 {
+            font-size: 32px;
+            color: var(--navy);
+            margin-bottom: 20px;
+        }
+
+        .content p:last-child {
+            line-height: 1.8;
+            color: var(--navy);
+        }
+
+        .arrows {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 100;
+        }
+
+        .arrows button {
+            background: rgba(0,0,0,0.5);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .arrows button:hover {
+            background: var(--navy-dark);
+            transform: scale(1.1);
+        }
+
+        .thumbnail {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            overflow: auto;
+            padding: 20px 0;
+        }
+
+        .thumbnail .item {
+            width: 150px;
+            height: 100px;
+            flex-shrink: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            filter: brightness(0.7);
+            transition: 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .thumbnail .item:hover {
+            filter: brightness(0.9);
+        }
+
+        .thumbnail .item.active {
+            filter: brightness(1);
+            border-color: var(--navy);
+        }
+
+        .thumbnail .item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .specs {
+            color: var(--text-dark) !important;
+        }
+
+        .price {
+            color: var(--navy);
+            font-weight: 700;
+            font-size: 18px;
+            margin-top: 15px;
+        }
+
+        footer {
+            background: var(--navy-dark);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 32px;
+            }
+
+            .slider {
+                height: auto;
+                min-height: 500px;
+            }
+
+            .list .item {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .content h2 {
+                font-size: 24px;
+            }
+
+            .arrows {
+                padding: 0 10px;
+            }
+
+            .arrows button {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <img src="logo.png" alt="Kumar Manufacturing Company">
+            </div>
+            <nav>
+                <a href="INDEX.HTML">Home</a>
+                <a href="about.html">About Us</a>
+                <div class="dropdown">
+                    <button class="dropbtn">Products ▾</button>
+                    <div class="dropdown-content">
+                        <a href="Balling Press Machines.html">Balling Press Machines</a>
+                        <a href="Clay MIXTURE MACHINES.html">Clay Mixture Machines</a>
+                        <a href="Clay Bricks Machine.html">Clay bricks Machines</a>
+                        <a href="Trencher Machines.html">Trencher Machines</a>
+                    </div>
+                </div>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <h1>Trencher Machines</h1>
+        <p>High-performance trenching solutions for all your excavation needs</p>
+    </div>
+
+    <div class="container">
+        <div class="slider">
+            <div class="list">
+                 <div class="item active">
+                    <img src="trencher1.png" alt="Mini Trencher Machine">
+                    <div class="content">
+                        <p>Trencher Machines</p>
+                        <h2>Mini Trencher Machine</h2>
+                        <p class="specs">
+                            Engine: 8hp Diesel Engine<br>
+                            Digging Depth: 1.5 ft<br>
+                            Digging Width: 4 inch<br>
+                            Trenching Capacity: 100 ft/hr<br>
+                            Fuel Consumption: 1 ltr/hr without Gear driven model<br>
+                            
+                        </p>
+                        <p class="price">Price: ₹85,000 + GST</p>
+                    </div>
+                </div>
+                <div class="item active">
+                    <img src="trencher2.png" alt="Mini Trencher Machine">
+                    <div class="content">
+                        <p>Trencher Machines</p>
+                        <h2>Mini Trencher Machine</h2>
+                        <p class="specs">
+                            Engine: 8hp Petrol Engine<br>
+                            Digging Depth: 1.5 ft<br>
+                            Digging Width: 4 inch<br>
+                            Trenching Capacity: 100 ft/hr<br>
+                            Fuel Consumption: 1 ltr/hr<br>
+                            Type: Gear driven model
+                        </p>
+                        <p class="price">Price: ₹1,25,000 + GST</p>
+                    </div>
+                </div>
+                
+                <div class="item">
+                    <img src="trencher3.png" alt="12hp Diesel Engine Model">
+                    <div class="content">
+                        <p>Trencher Machines</p>
+                        <h2>12hp Diesel Engine Model</h2>
+                        <p class="specs">
+                            Engine: 12hp Diesel Engine<br>
+                            Digging Depth: 2.5 – 3 ft<br>
+                            Digging Width: 5 inch<br>
+                            Trenching Capacity: 150 ft/hr<br>
+                            Fuel Consumption: 2 ltr/hr
+                        </p>
+                        <p class="price">Price: ₹1,99,000 + GST</p>
+                    </div>
+                </div>
+                
+                <div class="item">
+                    <img src="trencher4.png" alt="26hp Diesel Engine Model">
+                    <div class="content">
+                        <p>Trencher Machines</p>
+                        <h2>26hp Diesel Engine Model</h2>
+                        <p class="specs">
+                            Engine: 26hp Diesel Engine<br>
+                            Digging Depth: 1.1 mtr<br>
+                            Digging Width: 6.5 inch<br>
+                            Trenching Capacity: 220 ft/hr<br>
+                            Fuel Consumption: 3 ltr/hr
+                        </p>
+                        <p class="price">Price: ₹2,99,000 + GST</p>
+                    </div>
+                </div>
+                
+                <div class="item">
+                    <img src="trencher5.png" alt="Tractor Attached Single Side">
+                    <div class="content">
+                        <p>Trencher Machines</p>
+                        <h2>Tractor Attached Model (Single Side)</h2>
+                        <p class="specs">
+                            Power: 45–55 hp tractor required<br>
+                            Digging Depth: 1.5 mtr<br>
+                            Digging Width: 8–12 inch<br>
+                            Trenching Capacity: 300 ft/hr<br>
+                            Fuel Consumption: 3.5 ltr/hr
+                        </p>
+                        <p class="price">Price: ₹3,99,000 + GST</p>
+                    </div>
+                </div>
+                
+                <div class="item">
+                    <img src="trencher6.png" alt="Tractor Attached Double Side">
+                    <div class="content">
+                        <p>Trencher Machines</p>
+                        <h2>Tractor Attached Model (Double Side)</h2>
+                        <p class="specs">
+                            Power: 45–55 hp tractor required<br>
+                            Digging Depth: 1.5 mtr<br>
+                            Digging Width: 8–12 inch<br>
+                            Trenching Capacity: 300 ft/hr<br>
+                            Fuel Consumption: 3.5 ltr/hr
+                        </p>
+                        <p class="price">Price: ₹4,24,000 + GST</p>
+                    </div>
+                </div>
+                
+                <div class="item">
+                    <img src="trencher7.png" alt="Trolly Type Single Side">
+                    <div class="content">
+                        <p>Trencher Machines</p>
+                        <h2>Trolly Type Trenching Machine (Single Side)</h2>
+                        <p class="specs">
+                            Power: 45–55 hp tractor required<br>
+                            Digging Depth: 1.5 mtr<br>
+                            Digging Width: 8–12 inch<br>
+                            Trenching Capacity: 300 ft/hr<br>
+                            Fuel Consumption: 3.5 ltr/hr
+                        </p>
+                        <p class="price">Price: ₹3,90,000 + GST</p>
+                    </div>
+                </div>
+                
+                <div class="item">
+                    <img src="trencher8.png" alt="Trolly Type Double Side">
+                    <div class="content">
+                        <p>Trencher Machines</p>
+                        <h2>Trolly Type Trenching Machine (Double Side)</h2>
+                        <p class="specs">
+                            Power: 45–55 hp tractor required<br>
+                            Digging Depth: 1.5 mtr<br>
+                            Digging Width: 8–12 inch<br>
+                            Trenching Capacity: 300 ft/hr<br>
+                            Fuel Consumption: 3.5 ltr/hr
+                        </p>
+                        <p class="price">Price: ₹4,25,000 + GST</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="arrows">
+                <button id="prev">‹</button>
+                <button id="next">›</button>
+            </div>
+
+            <div class="thumbnail">
+                <div class="item active">
+                    <img src="trencher1.png" alt="Product 1">
+                </div>
+                <div class="item active">
+                    <img src="trencher2.png" alt="Product 2">
+                </div>
+                <div class="item">
+                    <img src="trencher3.png" alt="Product 3">
+                </div>
+                <div class="item">
+                    <img src="trencher4.png" alt="Product 4">
+                </div>
+                <div class="item">
+                    <img src="trencher5.png" alt="Product 5">
+                </div>
+                <div class="item">
+                    <img src="trencher6.png" alt="Product 6">
+                </div>
+                <div class="item">
+                    <img src="trencher7.png" alt="Product 7">
+                </div>
+                <div class="item">
+                    <img src="trencher8.png" alt="Product 8">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Kumar Manufacturing Company. All rights reserved.</p>
+            <p style="margin-top: 10px; font-size: 14px; opacity: 0.9;">Leading manufacturer of eco-friendly industrial solutions</p>
+        </div>
+    </footer>
+
+    <script>
+let items = document.querySelectorAll('.slider .list .item');
+let next = document.getElementById('next');
+let prev = document.getElementById('prev');
+let thumbnails = document.querySelectorAll('.thumbnail .item');
+
+let countItem = items.length;
+let itemActive = 0;
+
+next.onclick = function(){
+    itemActive = itemActive + 1;
+    if(itemActive >= countItem){
+        itemActive = 0;
+    }
+    showSlider();
+}
+
+prev.onclick = function(){
+    itemActive = itemActive - 1;
+    if(itemActive < 0){
+        itemActive = countItem - 1;
+    }
+    showSlider();
+}
+
+let refreshInterval = setInterval(() => {
+    next.click();
+}, 5000)
+
+function showSlider(){
+    let itemActiveOld = document.querySelector('.slider .list .item.active');
+    let thumbnailActiveOld = document.querySelector('.thumbnail .item.active');
+    itemActiveOld.classList.remove('active');
+    thumbnailActiveOld.classList.remove('active');
+
+    items[itemActive].classList.add('active');
+    thumbnails[itemActive].classList.add('active');
+    setPositionThumbnail();
+
+    clearInterval(refreshInterval);
+    refreshInterval = setInterval(() => {
+        next.click();
+    }, 5000)
+}
+
+function setPositionThumbnail () {
+    let thumbnailActive = document.querySelector('.thumbnail .item.active');
+    let rect = thumbnailActive.getBoundingClientRect();
+    if (rect.left < 0 || rect.right > window.innerWidth) {
+        thumbnailActive.scrollIntoView({ behavior: 'smooth', inline: 'nearest' });
+    }
+}
+
+thumbnails.forEach((thumbnail, index) => {
+    thumbnail.addEventListener('click', () => {
+        itemActive = index;
+        showSlider();
+    })
+})
+    </script>
+</body>
+</html>
